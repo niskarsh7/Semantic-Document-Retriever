@@ -1,6 +1,6 @@
-# DocuMind — AI-Powered Document Q&A System (RAG)
+# Semantic Document Retriever — AI-Powered Document Q&A System (RAG)
 
-DocuMind lets you upload PDF documents and ask natural-language questions about their content. It uses Retrieval-Augmented Generation (RAG) to find the most relevant sections of your document and generate grounded, accurate answers — with an interactive chat UI built in Streamlit.
+Semantic Document Retriver lets you upload PDF documents and ask natural-language questions about their content. It uses Retrieval-Augmented Generation (RAG) to find the most relevant sections of your document and generate grounded, accurate answers — with an interactive chat UI built in Streamlit.
 
 ## Features
 
@@ -27,7 +27,7 @@ DocuMind lets you upload PDF documents and ask natural-language questions about 
 ## Project Structure
 
 ```
-DocuMind/
+Semantic Document Retriever/
 ├── streamlit_app.py     # Main Streamlit app (ingestion + chat UI)
 ├── requirements.txt     # Python dependencies
 ├── .env                 # API keys (not committed to version control)
