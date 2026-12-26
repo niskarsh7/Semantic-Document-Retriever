@@ -1,6 +1,6 @@
 # Semantic Document Retriever — AI-Powered Document Q&A System (RAG)
 
-**Semantic Document Retriever** lets you upload PDF documents and ask natural-language questions about their content. It uses Retrieval-Augmented Generation (RAG) to find the most relevant sections of your documents and stream grounded, accurate answers in real time through a modern React web interface (or a lightweight CLI).
+DocuMind lets you upload PDF documents and ask natural-language questions about their content. It uses Retrieval-Augmented Generation (RAG) to find the most relevant sections of your document and generate grounded, accurate answers — with an interactive chat UI built in Streamlit.
 
 ## Features
 
@@ -30,19 +30,12 @@
 
 ## Project Structure
 
-```text
-Semantic Document Retriever/
-├── app.py                  # Starlette + Uvicorn backend & SSE streaming API
-├── frontend/
-│   ├── index.html          # React 18 entry point
-│   ├── styles.css          # Dark/light glassmorphic theme & layout
-│   └── app.js              # Interactive chat & upload React UI
-├── main.py                 # Standalone PDF ingestion script
-├── main2.py                # Standalone streaming CLI chatbot
-├── requirement.txt         # Python dependencies
-├── .env                    # API keys (ignored by Git via .gitignore)
-├── .gitignore              # Git ignore rules (.env, VectorDB/, caches, venvs)
-└── VectorDB/               # Persisted Chroma vector store (generated at runtime)
+```
+DocuMind/
+├── streamlit_app.py     # Main Streamlit app (ingestion + chat UI)
+├── requirements.txt     # Python dependencies
+├── .env                 # API keys (not committed to version control)
+└── VectorDB/            # Persisted Chroma vector store (generated at runtime)
 ```
 
 ## Getting Started
