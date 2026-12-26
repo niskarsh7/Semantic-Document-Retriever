@@ -1,0 +1,22 @@
+# Environment variables / API keys
+.env
+.env.*
+!.env.example
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+proj/
+venv/
+.venv/
+env/
+
+# Persisted Chroma vector database (generated at runtime)
+VectorDB/
+
+# OS / editor files
+.DS_Store
+Thumbs.db

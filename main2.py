@@ -1,4 +1,4 @@
-from langchain_google_genai import GoogleGenerativeAI , GoogleGenerativeAIEmbeddings
+from langchain_google_genai import ChatGoogleGenerativeAI, GoogleGenerativeAIEmbeddings
 from dotenv import load_dotenv
 load_dotenv()
 from langchain_chroma import Chroma
@@ -20,7 +20,12 @@ retriever=vector_store.as_retriever(
     }
 )
 
-llm = GoogleGenerativeAI(model="gemini-3.7-flash")
+llm = ChatGoogleGenerativeAI(
+    model="gemini-2.5-flash",
+    thinking_budget=0,
+    timeout=30,
+    max_retries=2,
+)
 
 #Prompt Template
 prompt = ChatPromptTemplate.from_messages(
@@ -51,20 +56,23 @@ print("RAG System Created Successfully")
 print("Press 0 to Exit")
 
 while True:
-    query=input("You: ")
-    if query==0:
+    query = input("You: ")
+    if query.strip() == "0":
         break
-    
+
     docs = retriever.invoke(query)
 
     context = "\n\n".join(
         [doc.page_content for doc in docs]
     )
 
-    final_prompt=prompt.invoke({
-        "context" : context,
-        "question" : query
+    final_prompt = prompt.invoke({
+        "context": context,
+        "question": query
     })
 
-    response = llm.invoke(final_prompt)
-    print(f"\n AI: {response}")
+    print("\nAI: ", end="", flush=True)
+    for chunk in llm.stream(final_prompt):
+        if chunk.text:
+            print(chunk.text, end="", flush=True)
+    print()
